@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>フェアーノ（拠点） | ブリガンダインアビス攻略記録保管庫</title>
+  <meta name="description" content="ブリガンダイン アビスの拠点「フェアーノ」の拠点効果・自動獲得・Lv.UPに必要なもの・契約・探索先の記録です。">
+  <!-- このページは 攻略Excelデータ\excel_to_site.py で自動生成。直接書き換えず、Excelを直してから作り直す -->
+  <link rel="stylesheet" href="../../../../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../../../../index.html">
+        <span class="crest" aria-hidden="true">記</span>
+        <span>ブリガンダインアビス<span class="brand-sub">攻略記録保管庫</span></span>
+      </a>
+      <nav aria-label="メインナビゲーション"><a href="../../../../../index.html#guides">攻略記事</a><a href="../../../../../contact/index.html">お問い合わせ</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap reading db">
+    <nav class="breadcrumb" aria-label="パンくず"><a href="../../../../../index.html#guides">攻略記事</a><span aria-hidden="true">/</span><span>データベース</span><span aria-hidden="true">/</span><a href="../index.html">拠点一覧</a><span aria-hidden="true">/</span><span aria-current="page">フェアーノ</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">データベース ／ 拠点</p>
+        <h1>フェアーノ</h1>
+        <p class="article-meta">対象バージョン：未記入 ／ 更新日：2026-12-10</p>
+      </header>
+      <form class="db-picker" onsubmit="return false" aria-label="拠点を選ぶ">
+        <label>エリア <select id="pick-area"><option value="">すべて</option><option value="中央">中央</option><option value="西側">西側</option><option value="東側">東側</option><option value="北側">北側</option></select></label>
+        <label>拠点 <select id="pick-base"></select></label>
+      </form>
+      <script>
+      (function () {
+        var data = [["ラーガイム", "中央", "../ragaim/index.html"], ["アビスローア城", "中央", "../abyssloa-castle/index.html"], ["セレニス", "中央", "../serenis/index.html"], ["テルシアガ", "中央", "../terushiaga/index.html"], ["パンドオーラ", "西側", ""], ["セントラルペイン", "西側", ""], ["フェアーノ", "西側", "../faeno/index.html"], ["メイルーガ", "西側", ""], ["ダグルオーン", "西側", ""], ["ケルルヘイム", "西側", ""], ["ルーウェンバッハ", "西側", ""], ["エボニオ", "東側", ""], ["ウィルルビー", "東側", ""], ["フェニキス", "東側", "../fenikis/index.html"], ["ラルカシアン", "東側", ""], ["ネクロロ", "東側", ""], ["ドラグヴァレー", "東側", "../dragvalley/index.html"], ["グランローズ", "東側", ""], ["カズラノミヤ", "東側", ""], ["アメノミヤ", "東側", ""], ["エルルゼム", "北側", ""], ["ラグネイジア", "北側", ""], ["アイングラート", "北側", ""], ["レストミーツ", "北側", ""], ["ディミヌエ", "北側", ""], ["リエンダーム", "北側", ""], ["イテヅキ", "北側", ""], ["セントアーリオ", "北側", ""]];
+        var cur = "フェアーノ", tid = "";
+        var area = document.getElementById("pick-area"), base = document.getElementById("pick-base");
+        if (cur) { data.forEach(function (d) { if (d[0] === cur) area.value = d[1]; }); }
+        function fill() {
+          var a = area.value;
+          base.innerHTML = "";
+          var first = document.createElement("option");
+          first.value = ""; first.textContent = "拠点を選んでください";
+          base.appendChild(first);
+          data.forEach(function (d) {
+            if (a && d[1] !== a) return;
+            var o = document.createElement("option");
+            o.value = d[2]; o.textContent = d[0] + (d[2] ? "" : "（未調査）");
+            o.disabled = !d[2];
+            if (d[0] === cur) o.selected = true;
+            base.appendChild(o);
+          });
+          if (tid) {
+            var rows = document.querySelectorAll("#" + tid + " tbody tr");
+            rows.forEach(function (r) { r.hidden = !!a && r.getAttribute("data-area") !== a; });
+          }
+        }
+        area.addEventListener("change", fill);
+        base.addEventListener("change", function () { if (base.value) location.href = base.value; });
+        fill();
+      })();
+      </script>
+<p class="db-tags">エリア：西側 ／ 特徴：妖精</p>
+<p><strong>主要キャラ：</strong>アリスベル、ポポリナ、ピピルカ</p>
+<p class="db-comment"><strong>管理人メモ：</strong>【妖精の共鳴】6体編成でINT13上昇は正直微妙</p>
+<h3>拠点効果</h3><p class="db-tags">拠点をLv.UPすると付く特殊な効果です。効果の名前を押すと、拠点効果の検索でその名前を探した結果が開きます。</p><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">拠点Lv.</th><th scope="col">効果（押すと検索）</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">1</th><td>－</td><td>－</td></tr><tr><th scope="row">2</th><td><a href="../../base-effects/index.html?q=%E5%A6%96%E7%B2%BE%E7%8E%8B%E3%81%AE%E6%81%A9%E6%81%B5">妖精王の恩恵</a></td><td>契約時にピクシー系のHP、MP、INT、MDEFが10％上昇する</td></tr><tr><th scope="row">3</th><td><a href="../../base-effects/index.html?q=%E5%A6%96%E7%B2%BE%E3%81%AE%E5%85%B1%E9%B3%B4">妖精の共鳴</a></td><td>部隊編成時にピクシー系のモンスターの数に応じてリーダーのINTが上昇する（1体につき2～3。6体で13上昇確認）</td></tr></tbody></table></div>
+<h3>自動獲得</h3><p class="db-tags">拠点Lv.ごとに自動で手に入る量です。「－」はそのLv.では手に入らない（または未確認）ものです。</p><p class="db-scroll-hint">表は横にスクロールできます</p><div class="table-scroll" tabindex="0" role="region" aria-label="獲得するもの・拠点Lv.1・拠点Lv.2などの表"><table class="data-table"><thead><tr><th scope="col">獲得するもの</th><th scope="col">拠点Lv.1</th><th scope="col">拠点Lv.2</th><th scope="col">拠点Lv.3</th></tr></thead><tbody><tr><th scope="row">メル</th><td>10,000</td><td>20,000</td><td>30,000</td></tr><tr><th scope="row">ホホロの木</th><td>20</td><td>40</td><td>80</td></tr><tr><th scope="row">テンダーストーン</th><td>10</td><td>20</td><td>40</td></tr><tr><th scope="row">フブキサファイア</th><td>－</td><td>－</td><td>5</td></tr></tbody></table></div>
+<h3>Lv.UPに必要なもの</h3><p class="db-tags">拠点Lv.を上げるときに必要なメルと資材です。各列は、そのLv.に上げるときに必要な量です（例：拠点Lv.2の列は、Lv.1からLv.2に上げるとき）。拠点Lv.1は最初の状態なので「－」です。「－」は不要（または未確認）のものです。</p><p class="db-scroll-hint">表は横にスクロールできます</p><div class="table-scroll" tabindex="0" role="region" aria-label="必要なもの・拠点Lv.1・拠点Lv.2などの表"><table class="data-table"><thead><tr><th scope="col">必要なもの</th><th scope="col">拠点Lv.1</th><th scope="col">拠点Lv.2</th><th scope="col">拠点Lv.3</th></tr></thead><tbody><tr><th scope="row">メル</th><td>－</td><td>40,000</td><td>100,000</td></tr><tr><th scope="row">ホホロの木</th><td>－</td><td>200</td><td>400</td></tr><tr><th scope="row">テンダーストーン</th><td>－</td><td>100</td><td>200</td></tr><tr><th scope="row">フブキサファイア</th><td>－</td><td>－</td><td>40</td></tr><tr><th scope="row">カズチエメラルド</th><td>－</td><td>－</td><td>30</td></tr></tbody></table></div>
+<h3>契約</h3><p class="db-tags">拠点Lv.が上がると、契約できるクラスが増えます。表は、そのLv.で新しく増えるクラスです。</p><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">拠点Lv.</th><th scope="col">リーダー</th><th scope="col">モンスター</th></tr></thead><tbody><tr><th scope="row">Lv.1</th><td>ハンター、バトラー、アーチャー</td><td>ピクシー、アッシュウルフ、ユニコーン</td></tr><tr><th scope="row">Lv.2</th><td>神官</td><td>エンジェル、リザードマン</td></tr><tr><th scope="row">Lv.3</th><td>治癒師</td><td>アイスゴーレム</td></tr></tbody></table></div>
+<h3>探索先</h3><p class="db-tags">探索先は拠点Lv.が上がると増えます。「行ける拠点Lv.」は、その探索先が開放される拠点Lv.です。</p><p class="db-scroll-hint">表は横にスクロールできます</p><div class="table-scroll" tabindex="0" role="region" aria-label="行ける拠点Lv.・探索先・資材（コモン）などの表"><table class="data-table"><thead><tr><th scope="col">行ける拠点Lv.</th><th scope="col">探索先</th><th scope="col">資材（コモン）</th><th scope="col">資材（レア）</th><th scope="col">アイテムの種類</th></tr></thead><tbody><tr><th scope="row">Lv.1</th><td>ユシルドの大木</td><td>ホホロの木</td><td>テンダーストーン</td><td>水晶、ローブ、リング</td></tr><tr><th scope="row">Lv.2</th><td>エルフの集落跡</td><td>ソリッドストーン</td><td>フブキサファイア</td><td>治癒師、マジシャン、飛躍の書</td></tr><tr><th scope="row">Lv.3</th><td>ピュリフの儀式場</td><td>フブキサファイア</td><td>－</td><td>換金アイテム、片手剣（貴重）</td></tr></tbody></table></div>
+      <p class="db-top"><a href="../index.html">拠点一覧に戻る</a> ／ <a href="../../base-effects/index.html">拠点効果の検索</a></p>
+    </article>
+    <p class="back"><a href="../../../../../index.html#guides">攻略記事一覧に戻る</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>ブリガンダインアビス攻略記録保管庫</p>
+      <nav aria-label="サイト情報">
+        <a href="../../../../../disclaimer/index.html">免責事項</a>
+        <a href="../../../../../privacy/index.html">プライバシーポリシー</a>
+        <a href="../../../../../contact/index.html">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

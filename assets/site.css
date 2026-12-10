@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  --ink: #1a2631;
+  --muted: #4d5a62;
+  --navy: #15252f;
+  --paper: #f6f4ed;
+  --line: #d9d4c5;
+  --accent: #8b5529;
+  --gold: #f3cf8a;
+  --body: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+  --heading: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.8 var(--body); overflow-wrap: anywhere; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { font-family: var(--heading); line-height: 1.35; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid #a05328; outline-offset: 5px; border-radius: 2px; }
+.hero a:focus-visible, .masthead a:focus-visible { outline-color: var(--gold); }
+.wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+.skip { position: fixed; left: 1rem; top: 1rem; z-index: 5; padding: .6rem 1rem; background: white; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.masthead { background: #101d25; color: #f8f5ea; border-bottom: 1px solid #415256; }
+.masthead-inner, .footer-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; padding-block: .8rem; }
+.brand { display: flex; align-items: center; gap: .8rem; font-size: .875rem; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.brand-sub { display: block; font-size: .875rem; color: #e3c894; }
+.crest { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border: 1px solid #ddae67; color: var(--gold); border-radius: 3px; font: 700 1.2rem var(--heading); flex: none; }
+.masthead nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1.55rem; font-size: .875rem; }
+.masthead nav a { text-decoration: none; padding-block: .35rem; }
+.masthead nav a:hover, [aria-current="page"]:not(.brand) { text-decoration: underline; }
+.hero { background: var(--navy); color: #f9f5e8; border-bottom: 3px solid #bc8f54; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); align-items: center; gap: 2.5rem; min-height: 410px; padding-block: 2.5rem; }
+.hero-copy { padding-block: .5rem; }
+.eyebrow { color: var(--accent); letter-spacing: .12em; font-size: .875rem; font-weight: 700; }
+.hero .eyebrow { color: var(--gold); margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(1.9rem, 4.1vw, 3.2rem); letter-spacing: .025em; }
+.hero h1 span { display: block; }
+.hero-deck { color: #e4e9df; max-width: 31em; margin-top: 1rem; }
+.button { display: inline-flex; align-items: center; min-height: 46px; margin-top: 1.55rem; padding: .52rem 1.2rem; background: var(--gold); color: #1c261f; text-decoration: none; font-weight: 700; border-radius: 3px; }
+.button:hover { background: #ffe2a8; }
+.map-frame { padding: 6px; border: 1px solid #8e7f5f; background: #25393b; }
+.map-frame img { display: block; width: 100%; height: auto; }
+.archive { padding-block: 2.6rem 3.4rem; scroll-margin-top: 1rem; }
+.archive > h2 { margin-bottom: 1.2rem; font-size: 2rem; }
+.archive-grid { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); align-items: start; gap: 1.75rem; }
+.category + .category { margin-top: 1.6rem; }
+.category > h3 { font-size: 1rem; color: #714a27; padding-bottom: .5rem; border-bottom: 1px solid var(--line); margin-bottom: .8rem; }
+.entry { display: grid; grid-template-columns: minmax(95px, 26%) 1fr; border: 1px solid var(--line); border-radius: 4px; background: #fffef9; overflow: hidden; }
+.entry-image { background: #23393a url("./field-map.png") center / contain no-repeat; }
+.entry-body { padding: 1rem 1.15rem; }
+.entry-status { font-size: .875rem; color: #77502b; font-weight: 700; }
+.entry h4 { font-size: 1.22rem; line-height: 1.45; margin-block: .2rem .4rem; }
+.entry h4 a:hover { color: var(--accent); }
+.entry-body > p:last-child, .reader-note p { color: var(--muted); }
+.future-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.future-categories section { border-top: 1px solid var(--line); padding-top: .65rem; }
+.future-categories h3 { font-size: 1rem; }
+.future-categories p { color: var(--muted); font-size: .9rem; }
+.reader-note { padding: 1rem 1.1rem; background: #ede9dc; border-top: 2px solid #9c7047; }
+.reader-note h3 { font-size: 1.04rem; margin-bottom: .45rem; }
+.reader-note p { margin-top: .5rem; }
+.site-footer { border-top: 1px solid var(--line); background: #eeeadf; }
+.site-footer p { font-size: .875rem; font-weight: 700; }
+.reading { max-width: 800px; padding-block: 2.2rem 3.5rem; min-height: calc(100vh - 153px); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; color: var(--muted); font-size: .875rem; margin-bottom: 1rem; }
+.guide { background: #fffef9; padding: clamp(1.15rem, 4.7vw, 3.2rem); border: 1px solid var(--line); border-top: 3px solid #ab7d48; border-radius: 4px; }
+.guide h1 { font-size: clamp(1.8rem, 4.65vw, 2.8rem); margin-block: .25rem .55rem; }
+.article-meta { color: var(--muted); font-size: .93rem; }
+.prototype-note, .placeholder-note { margin-top: .8rem; padding: .55rem .75rem; color: #714a27; background: #f4efe0; border-left: 3px solid #b98c56; font-size: .95rem; }
+.info > h2 { margin-top: 1.6rem; }
+.info > p + p { margin-top: .65rem; }
+.guide section { margin-top: 1.75rem; }
+.guide h2 { font-size: 1.42rem; margin-bottom: .55rem; }
+.guide section p + p { margin-top: .55rem; }
+.answer { padding: .85rem 1.1rem; background: #f1eee3; border-left: 3px solid #9c7047; }
+.conditions { font-size: .94rem; color: var(--muted); }
+.conditions strong { margin-right: .45rem; }
+.guide > .conditions { margin-top: .65rem; padding: .55rem .8rem; border: 1px dashed var(--line); }
+.answer ul { margin-block: .4rem 0; padding-left: 1.4rem; }
+.ui-text { font-weight: 700; }
+.steps, .info ul { margin: .45rem 0 0; padding-left: 1.4rem; }
+.steps li + li { margin-top: .35rem; }
+.verification { display: grid; grid-template-columns: max-content 1fr; margin: 0; }
+.verification dt, .verification dd { margin: 0; padding: .4rem .65rem; border-bottom: 1px solid var(--line); }
+.verification dt { font-weight: 700; background: #f4f0e5; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; background: #fffef9; }
+.data-table caption { text-align: left; font-weight: 700; margin-bottom: .35rem; }
+.data-table th, .data-table td { padding: .45rem .65rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.data-table th { background: #f4f0e5; }
+.back { border-top: 1px solid var(--line); margin-top: 1.8rem; padding-top: .85rem; }
+.back a { font-weight: 700; }
+@media (max-width: 800px) {
+  .hero-inner { gap: 1.5rem; min-height: 0; }
+  .archive-grid { gap: 1.2rem; }
+}
+@media (max-width: 630px) {
+  .wrap { width: calc(100% - 2rem); }
+  .masthead-inner { align-items: flex-start; flex-direction: column; }
+  .masthead nav { gap: 1rem; }
+  .hero-inner { grid-template-columns: 1fr; padding-block: 1.7rem; gap: 1.3rem; }
+  .map-frame img { max-height: 230px; object-fit: cover; object-position: 50% 53%; }
+  .archive { padding-block: 1.8rem 2rem; }
+  .archive-grid, .future-categories { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: minmax(65px, 24%) 1fr; }
+  .entry-body { padding: .8rem; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 340px) {
+  .entry { grid-template-columns: 1fr; }
+  .entry-image { min-height: 104px; }
+  .verification { grid-template-columns: 1fr; }
+}
+
+/* データベースカードと一覧 */
+.entry-db .entry-image {
+  background: #24343c url("./database-ledger.png") center / contain no-repeat;
+}
+.entry + .entry { margin-top: .8rem; }
+
+.db.reading { max-width: 1040px; }
+.db:has(#menu-t) { max-width: 800px; }
+.db .guide { padding: clamp(.8rem, 3vw, 2.3rem); }
+.db .guide-head { margin-bottom: 1.1rem; }
+.db .guide h2 { margin-bottom: .65rem; }
+.db .guide h3 {
+  margin: 1.65rem 0 .4rem;
+  padding-left: .6rem;
+  border-left: 3px solid #b98c56;
+  font-family: var(--heading);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.db .guide .db-entry {
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  scroll-margin-top: .75rem;
+}
+.db-entry p { margin-top: .35rem; }
+.db-tags, .db-empty { color: var(--muted); font-size: .9375rem; }
+.db .guide-head > p:not(.eyebrow) { max-width: 50em; }
+.db-comment {
+  margin-block: .9rem;
+  padding: .65rem .8rem;
+  background: #f4efe0;
+  border-left: 3px solid #b98c56;
+}
+.db-top { margin-top: 1.15rem; font-size: .9375rem; }
+.db .guide :is(.db-comment, .db-top, .db-entry, .data-table) a {
+  color: #704421;
+  font-weight: 700;
+}
+.db .guide :is(a, select, input):focus-visible { outline-offset: 3px; }
+
+.db .table-scroll {
+  margin-block: .55rem 1.1rem;
+  border: 1px solid #c7c2b3;
+  border-radius: 4px;
+  scrollbar-color: #8e7352 #eee8d9;
+}
+.db .data-table {
+  --cell-paper: #fffef9;
+  --cell-alt: #f8f4e9;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.db .data-table :is(th, td) {
+  padding: .58rem .72rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.db .data-table tr > :last-child { border-right: 0; }
+.db .data-table tbody tr:last-child > * { border-bottom: 0; }
+.db .data-table thead th { color: #fffaf0; background: var(--navy); border-color: #53636a; }
+.db .data-table tbody tr { --row-paper: var(--cell-paper); }
+.db .data-table tbody tr:nth-child(even) { --row-paper: var(--cell-alt); }
+.db .data-table tbody tr > * { background: var(--row-paper); }
+.db .data-table tbody th { font-weight: 700; }
+.db .data-table tbody th:first-child:nth-last-child(2) { width: 8rem; }
+.db .data-table tbody tr:focus-within { --row-paper: #f4e7cb; }
+
+.db-picker, .db-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem .85rem;
+  margin-block: 1rem;
+  padding: .8rem;
+  background: #f2ede0;
+  border: 1px solid var(--line);
+  border-left: 3px solid #b98c56;
+  border-radius: 4px;
+}
+.db-picker label {
+  display: grid;
+  grid-template-columns: minmax(3.25rem, auto) minmax(0, 1fr);
+  align-items: center;
+  flex: 1 1 13rem;
+  gap: .5rem;
+  min-width: 0;
+}
+.db-picker label, .db-search label { font-weight: 700; }
+.db-picker select, .db-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .55rem;
+  color: var(--ink);
+  background: #fffef9;
+  border: 1px solid #a39880;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: 400;
+}
+.db-search input { flex: 1 1 14rem; }
+#eff-count { color: var(--muted); font-size: .9375rem; }
+
+.db [aria-labelledby="menu-t"] .steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.db [aria-labelledby="menu-t"] li {
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f2ede0;
+}
+.db [aria-labelledby="menu-t"] li + li { margin: 0; }
+
+@media (max-width: 630px) {
+  .db.reading { width: calc(100% - 1rem); padding-block: 1.15rem 2.4rem; }
+  .db .guide h1 { font-size: clamp(1.6rem, 7vw, 2.15rem); }
+  .db .guide h2 { font-size: 1.2rem; }
+  .db .data-table { font-size: .875rem; }
+  .db .data-table :is(th, td) { padding: .46rem .43rem; }
+  .db .data-table tbody th:first-child:nth-last-child(2) { width: 6rem; }
+  .db-picker, .db-search { align-items: stretch; flex-direction: column; }
+  .db-picker label, .db-search input { flex: auto; }
+  .db [aria-labelledby="menu-t"] .steps { grid-template-columns: 1fr; }
+
+  /* 横長の表に読みやすい列幅を確保する。 */
+  .db :is(#bases-table, #eff-table, [aria-labelledby="mat-t"] .data-table,
+    [aria-labelledby="items-t"] .data-table, .data-table:has(thead tr > :nth-child(5))) {
+    min-width: 27rem;
+  }
+  .db :is(#eff-table, [aria-labelledby="mat-t"] .data-table,
+    .data-table:has(thead tr > :nth-child(5))) { min-width: 37rem; }
+  /* 拠点別の探索表では Lv. 列も横に流し、探索先の名前を読み進められるようにする。 */
+  .db .table-scroll[aria-label^="行ける拠点Lv.・探索先・"] thead th:first-child { width: 4.5rem; }
+
+  .db :is(#bases-table, #eff-table, [aria-labelledby="mat-t"] .data-table,
+    [aria-labelledby="items-t"] .data-table, .data-table:has(thead tr > :nth-child(5)))
+    :is(th, td):first-child:not(.table-scroll[aria-label^="行ける拠点Lv.・探索先・"] *) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 7.5rem;
+    max-width: 7.5rem;
+    box-shadow: 2px 0 2px #15252f18;
+  }
+}
+
+/* 横長の表のスクロール案内（Claude追加 2026-12-10。広い画面では出さない） */
+.db-scroll-hint { font-size: .8rem; color: var(--muted); margin: .2rem 0 .3rem; }
+.db-scroll-hint::before { content: "↔ "; }
+@media (min-width: 760px) { .db-scroll-hint { display: none; } }
+.table-scroll:focus-visible { outline: 3px solid #a05328; outline-offset: 2px; }

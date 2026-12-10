@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>拠点一覧 | ブリガンダインアビス攻略記録保管庫</title>
+  <meta name="description" content="ブリガンダイン アビスの拠点ごとの拠点効果・自動獲得・契約・探索先の記録です。">
+  <!-- このページは 攻略Excelデータ\excel_to_site.py で自動生成。直接書き換えず、Excelを直してから作り直す -->
+  <link rel="stylesheet" href="../../../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../../../index.html">
+        <span class="crest" aria-hidden="true">記</span>
+        <span>ブリガンダインアビス<span class="brand-sub">攻略記録保管庫</span></span>
+      </a>
+      <nav aria-label="メインナビゲーション"><a href="../../../../index.html#guides">攻略記事</a><a href="../../../../contact/index.html">お問い合わせ</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap reading db">
+    <nav class="breadcrumb" aria-label="パンくず"><a href="../../../../index.html#guides">攻略記事</a><span aria-hidden="true">/</span><span>データベース</span><span aria-hidden="true">/</span><span aria-current="page">拠点一覧</span></nav>
+    <article class="guide">
+      <header class="guide-head">
+        <p class="eyebrow">データベース</p>
+        <h1>拠点一覧</h1>
+        <p class="article-meta">対象バージョン：未記入 ／ 更新日：2026-12-10</p>
+        <p class="placeholder-note">管理人が実際に遊んで記録した表です。調べた拠点から順に埋めています。記録のある拠点は、名前を押すと拠点のページが開きます。</p>
+      </header>
+      <div class="table-scroll"><table class="data-table"><tbody>
+        <tr><th scope="row">総拠点数</th><td>28拠点（うち記録あり 7拠点）</td></tr>
+        <tr><th scope="row">エリア</th><td>中央（4）・西側（7）・東側（9）・北側（8）<br><span class="db-tags">※エリアは、探しやすいように管理人が独自に付けた区分です。ゲーム内の正式な区分ではありません。</span></td></tr>
+      </tbody></table></div>
+      <form class="db-picker" onsubmit="return false" aria-label="拠点を選ぶ">
+        <label>エリア <select id="pick-area"><option value="">すべて</option><option value="中央">中央</option><option value="西側">西側</option><option value="東側">東側</option><option value="北側">北側</option></select></label>
+        <label>拠点 <select id="pick-base"></select></label>
+      </form>
+      <script>
+      (function () {
+        var data = [["ラーガイム", "中央", "ragaim/index.html"], ["アビスローア城", "中央", "abyssloa-castle/index.html"], ["セレニス", "中央", "serenis/index.html"], ["テルシアガ", "中央", "terushiaga/index.html"], ["パンドオーラ", "西側", ""], ["セントラルペイン", "西側", ""], ["フェアーノ", "西側", "faeno/index.html"], ["メイルーガ", "西側", ""], ["ダグルオーン", "西側", ""], ["ケルルヘイム", "西側", ""], ["ルーウェンバッハ", "西側", ""], ["エボニオ", "東側", ""], ["ウィルルビー", "東側", ""], ["フェニキス", "東側", "fenikis/index.html"], ["ラルカシアン", "東側", ""], ["ネクロロ", "東側", ""], ["ドラグヴァレー", "東側", "dragvalley/index.html"], ["グランローズ", "東側", ""], ["カズラノミヤ", "東側", ""], ["アメノミヤ", "東側", ""], ["エルルゼム", "北側", ""], ["ラグネイジア", "北側", ""], ["アイングラート", "北側", ""], ["レストミーツ", "北側", ""], ["ディミヌエ", "北側", ""], ["リエンダーム", "北側", ""], ["イテヅキ", "北側", ""], ["セントアーリオ", "北側", ""]];
+        var cur = "", tid = "bases-table";
+        var area = document.getElementById("pick-area"), base = document.getElementById("pick-base");
+        if (cur) { data.forEach(function (d) { if (d[0] === cur) area.value = d[1]; }); }
+        function fill() {
+          var a = area.value;
+          base.innerHTML = "";
+          var first = document.createElement("option");
+          first.value = ""; first.textContent = "拠点を選んでください";
+          base.appendChild(first);
+          data.forEach(function (d) {
+            if (a && d[1] !== a) return;
+            var o = document.createElement("option");
+            o.value = d[2]; o.textContent = d[0] + (d[2] ? "" : "（未調査）");
+            o.disabled = !d[2];
+            if (d[0] === cur) o.selected = true;
+            base.appendChild(o);
+          });
+          if (tid) {
+            var rows = document.querySelectorAll("#" + tid + " tbody tr");
+            rows.forEach(function (r) { r.hidden = !!a && r.getAttribute("data-area") !== a; });
+          }
+        }
+        area.addEventListener("change", fill);
+        base.addEventListener("change", function () { if (base.value) location.href = base.value; });
+        fill();
+      })();
+      </script>
+      <p class="db-comment"><strong>拠点効果を名前で探す：</strong><a href="../base-effects/index.html">拠点効果の検索</a>（例：妖精王の恩恵、妖精の共鳴）</p>
+      <section id="bases-list" aria-labelledby="bases-list-t">
+        <h2 id="bases-list-t">拠点の一覧</h2>
+        <div class="table-scroll"><table class="data-table" id="bases-table"><thead><tr><th scope="col">拠点名</th><th scope="col">エリア</th><th scope="col">特徴</th><th scope="col">記録</th></tr></thead><tbody><tr data-area="中央"><th scope="row"><a href="ragaim/index.html">ラーガイム</a></th><td>中央</td><td>騎士団長</td><td>記録あり</td></tr><tr data-area="中央"><th scope="row"><a href="abyssloa-castle/index.html">アビスローア城</a></th><td>中央</td><td>敵大将本拠地</td><td>記録あり</td></tr><tr data-area="中央"><th scope="row"><a href="serenis/index.html">セレニス</a></th><td>中央</td><td>古魔法女王</td><td>記録あり</td></tr><tr data-area="中央"><th scope="row"><a href="terushiaga/index.html">テルシアガ</a></th><td>中央</td><td>ネクロマンサー</td><td>記録あり</td></tr><tr data-area="西側"><th scope="row">パンドオーラ</th><td>西側</td><td>キメラ</td><td>未調査</td></tr><tr data-area="西側"><th scope="row">セントラルペイン</th><td>西側</td><td>闇商</td><td>未調査</td></tr><tr data-area="西側"><th scope="row"><a href="faeno/index.html">フェアーノ</a></th><td>西側</td><td>妖精</td><td>記録あり</td></tr><tr data-area="西側"><th scope="row">メイルーガ</th><td>西側</td><td>リザードマン</td><td>未調査</td></tr><tr data-area="西側"><th scope="row">ダグルオーン</th><td>西側</td><td>海賊</td><td>未調査</td></tr><tr data-area="西側"><th scope="row">ケルルヘイム</th><td>西側</td><td>ケンタウロス</td><td>未調査</td></tr><tr data-area="西側"><th scope="row">ルーウェンバッハ</th><td>西側</td><td>吸血鬼</td><td>未調査</td></tr><tr data-area="東側"><th scope="row">エボニオ</th><td>東側</td><td>ウルフ</td><td>未調査</td></tr><tr data-area="東側"><th scope="row">ウィルルビー</th><td>東側</td><td>赤騎士</td><td>未調査</td></tr><tr data-area="東側"><th scope="row"><a href="fenikis/index.html">フェニキス</a></th><td>東側</td><td>天空騎士</td><td>記録あり</td></tr><tr data-area="東側"><th scope="row">ラルカシアン</th><td>東側</td><td>砂漠</td><td>未調査</td></tr><tr data-area="東側"><th scope="row">ネクロロ</th><td>東側</td><td>アンティーカ</td><td>未調査</td></tr><tr data-area="東側"><th scope="row"><a href="dragvalley/index.html">ドラグヴァレー</a></th><td>東側</td><td>ドラグーン国家</td><td>記録あり</td></tr><tr data-area="東側"><th scope="row">グランローズ</th><td>東側</td><td>魔法学園</td><td>未調査</td></tr><tr data-area="東側"><th scope="row">カズラノミヤ</th><td>東側</td><td>サムライ分家</td><td>未調査</td></tr><tr data-area="東側"><th scope="row">アメノミヤ</th><td>東側</td><td>サムライ宗家</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">エルルゼム</th><td>北側</td><td>天使</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">ラグネイジア</th><td>北側</td><td>審問騎士</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">アイングラート</th><td>北側</td><td>魔法女王</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">レストミーツ</th><td>北側</td><td>中二病闇村</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">ディミヌエ</th><td>北側</td><td>首狩り族</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">リエンダーム</th><td>北側</td><td>花魁</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">イテヅキ</th><td>北側</td><td>白雪姫</td><td>未調査</td></tr><tr data-area="北側"><th scope="row">セントアーリオ</th><td>北側</td><td>水の都</td><td>未調査</td></tr></tbody></table></div>
+      </section>
+    </article>
+    <p class="back"><a href="../../../../index.html#guides">攻略記事一覧に戻る</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>ブリガンダインアビス攻略記録保管庫</p>
+      <nav aria-label="サイト情報">
+        <a href="../../../../disclaimer/index.html">免責事項</a>
+        <a href="../../../../privacy/index.html">プライバシーポリシー</a>
+        <a href="../../../../contact/index.html">お問い合わせ</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
